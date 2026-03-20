@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tailwind CSS v4 Prototyping Example</title>
+  <link rel="stylesheet" href="./app.css">
+  <!-- For prototyping only: the Play CDN can be used if no build step is present. -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @import "tailwindcss";
+    @theme {
+      --color-brand-primary: oklch(0.45 0.15 250);
+    }
+  </style>
+</head>
+<body class="flex min-h-screen items-center justify-center bg-slate-100 p-6">
+
+  <!-- Example Card Component using Semantic Utilities and Proper Class Ordering -->
+  <article class="flex w-full max-w-sm flex-col gap-4 rounded-xl bg-white p-6 shadow-lg transition-transform duration-300 hover:-translate-y-1">
+    
+    <header class="flex flex-col gap-1">
+      <h2 class="text-xl font-bold tracking-tight text-slate-900">
+        Utility-First Architecture
+      </h2>
+      <p class="text-sm text-slate-500">
+        Tailwind CSS v4 with Oxide Engine
+      </p>
+    </header>
+
+    <div class="h-px w-full bg-slate-200"></div>
+
+    <section>
+      <p class="text-base leading-relaxed text-slate-700">
+        This card demonstrates ordered utility classes: Layout, Sizing, Spacing, Typography, Visual Effects, and States. It automatically scales and maintains accessibility focus states.
+      </p>
+    </section>
+
+    <!-- Accessible Button -->
+    <footer class="mt-2 flex justify-end">
+      <!-- NOTE: Modern opacity (bg-brand-primary/90) and focus-visible are used -->
+      <button type="button" class="inline-flex items-center justify-center rounded-lg bg-brand-primary px-4 py-2 font-medium text-white transition-colors duration-200 hover:bg-brand-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
+        Deploy Now
+      </button>
+    </footer>
+
+  </article>
+
+</body>
+</html>

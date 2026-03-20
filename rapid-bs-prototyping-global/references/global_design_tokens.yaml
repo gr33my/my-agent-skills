@@ -1,0 +1,201 @@
+# Design Tokens Source of Truth
+# Version: 3.0.0 | Architecture: Tiered Semantic Mapping
+# Strategy: Bootstrap 5 Custom Property Injection (No-Sass Prototyping)
+
+# ==========================================
+# 1. GLOBAL / PRIMITIVE TOKENS
+# The "What": Raw values and their direct Bootstrap mappings.
+# ==========================================
+global:
+  brand:
+    primary:
+      value: "[[PROJECT_PRIMARY_HEX]]" # Input Client Hex
+      bootstrap_var: "var(--bs-primary)"
+      utility_text: ".text-primary"
+      utility_bg: ".bg-primary"
+    secondary:
+      value: "[[PROJECT_SECONDARY_HEX]]" # Input Client Hex
+      bootstrap_var: "var(--bs-secondary)"
+      utility_text: ".text-secondary"
+      utility_bg: ".bg-secondary"
+    accent:
+      value: "[[PROJECT_ACCENT_HEX]]"
+      bootstrap_var: "var(--bs-info)"
+      utility_text: ".text-info"
+      utility_bg: ".bg-info"
+    logo_path:
+      value: "[[PROJECT_LOGO_PATH]]" # Path to the site logo
+
+  typography:
+    family_base:
+      value: "[[PROJECT_FONT_FAMILY]]"
+      bootstrap_var: "var(--bs-body-font-family)"
+    size_base:
+      value: "1rem" # 16px
+      bootstrap_var: "var(--bs-body-font-size)"
+      utility_class: ".fs-6"
+    weight_bold:
+      value: "[[PROJECT_FONT_WEIGHT_BOLD]]"
+      bootstrap_var: "var(--bs-body-font-weight)"
+      utility_class: ".fw-bold"
+
+  spacing:
+    unit_xs:
+      value: "0.25rem"
+      bootstrap_var: "var(--bs-spacer-1)"
+      utility_class: ".p-1"
+    unit_sm:
+      value: "0.5rem"
+      bootstrap_var: "var(--bs-spacer-2)"
+      utility_class: ".p-2"
+    unit_md:
+      value: "1rem"
+      bootstrap_var: "var(--bs-spacer-3)"
+      utility_class: ".p-3"
+    unit_lg:
+      value: "1.5rem"
+      bootstrap_var: "var(--bs-spacer-4)"
+      utility_class: ".p-4"
+    unit_xl:
+      value: "3rem"
+      bootstrap_var: "var(--bs-spacer-5)"
+      utility_class: ".p-5"
+
+# ==========================================
+# 1.1 ARCHETYPAL SPACING SCALES
+# The "Rhythm": Semantic scales for consistent spacing.
+# ==========================================
+rhythm:
+  stable:
+    value: "1.5rem" # Maps to .g-4
+    bootstrap_var: "var(--bs-spacer-4)"
+    context: "Sage / Caregiver"
+  urgent:
+    value: "0.5rem" # Maps to .g-2
+    bootstrap_var: "var(--bs-spacer-2)"
+    context: "Hero"
+  stately:
+    value: "3rem" # Maps to .g-5
+    bootstrap_var: "var(--bs-spacer-5)"
+    context: "Ruler"
+  dynamic:
+    value: "2rem"
+    bootstrap_var: "var(--bs-spacer-lg)" # Custom logical property
+    context: "Magician"
+
+# ==========================================
+# 2. SEMANTIC ALIASES
+# The "Where/Why": Maps usage intent to global tokens.
+# Use these to prevent the AI from using raw colors for UI elements.
+# ==========================================
+semantic:
+  actions:
+    cta_primary:
+      target: "global.brand.primary"
+      bootstrap_class: ".btn-primary"
+      context: "Main call-to-action buttons"
+    cta_secondary:
+      target: "global.brand.secondary"
+      bootstrap_class: ".btn-secondary"
+      context: "Ghost buttons or secondary navigation"
+
+  surfaces:
+    body_bg:
+      value: "#ffffff"
+      bootstrap_var: "var(--bs-body-bg)"
+      utility: ".bg-white"
+    card_bg:
+      value: "var(--bs-body-bg)"
+      utility: ".card" # Bootstrap cards automatically inherit surface logic
+    border:
+      value: "[[PROJECT_BORDER_COLOR]]"
+      bootstrap_var: "var(--bs-border-color)"
+      utility: ".border"
+
+  feedback:
+    success: { value: "var(--bs-success)", utility: ".alert-success" }
+    danger: { value: "var(--bs-danger)", utility: ".alert-danger" }
+    warning: { value: "var(--bs-warning)", utility: ".alert-warning" }
+
+# ==========================================
+# 3. LAYOUT & GRID LOGIC
+# The "Structure": Explicitly defines the responsive container behavior.
+# ==========================================
+layout:
+  grid_system:
+    engine: "Flexbox"
+    container_width: "[[PROJECT_CONTAINER_MAX_WIDTH]]" # e.g., 1320px
+    gutter_width: "global.spacing.unit_lg" # Maps to .g-4
+    columns: 12
+
+  breakpoints:
+    xs: "0px"
+    sm: "576px"
+    md: "768px"
+    lg: "992px"
+    xl: "1200px"
+    xxl: "1400px"
+
+  geometry:
+    border_radius:
+      value: "[[PROJECT_RADIUS_MD]]"
+      bootstrap_var: "var(--bs-border-radius)"
+      utility_class: ".rounded"
+    border_radius_lg:
+      value: "[[PROJECT_RADIUS_LG]]"
+      bootstrap_var: "var(--bs-border-radius-lg)"
+      utility_class: ".rounded-3"
+
+# ==========================================
+# 4. ACCESSIBILITY & ELEVATION
+# The "Rules": WCAG compliance and Z-axis depth.
+# ==========================================
+accessibility_elevation:
+  elevation:
+    level_0: { value: "none", utility: ".shadow-none" }
+    level_1:
+      {
+        value: "0 .125rem .25rem rgba(0,0,0,.075)",
+        utility: ".shadow-sm",
+        context: "Cards/Nav",
+      }
+    level_2:
+      {
+        value: "0 .5rem 1rem rgba(0,0,0,.15)",
+        utility: ".shadow",
+        context: "Dropdowns/Modals",
+      }
+    level_3:
+      {
+        value: "0 1rem 3rem rgba(0,0,0,.175)",
+        utility: ".shadow-lg",
+        context: "Prominent UI Overlays",
+      }
+
+  compliance_rules:
+    wcag_version: "2.1 AA"
+    min_contrast_ratio: "4.5:1"
+    focus_state:
+      style: "outline-box"
+      bootstrap_var: "var(--bs-focus-ring-color)"
+      utility: ".focus-ring" # Bootstrap 5.3+ native focus utility
+
+  interaction:
+    transition_base: "all 0.2s ease-in-out"
+    reduced_motion: "prefers-reduced-motion: reduce"
+
+# ==========================================
+# 5. THEME OVERRIDES (Visual Impact)
+# Used by SKILL.md to inject high-fidelity CSS
+# ==========================================
+theme_overrides:
+  typography:
+    heading_weight: "[[PROJECT_HEADING_WEIGHT]]" # e.g., 700
+    body_weight: "400"
+    letter_spacing: "[[PROJECT_LETTER_SPACING]]" # e.g., -0.02em
+  geometry:
+    base_radius: "[[PROJECT_RADIUS_MD]]"
+    card_radius: "[[PROJECT_RADIUS_LG]]"
+  interaction:
+    hover_transform: "translateY(-5px)"
+    hover_shadow: "0 10px 20px rgba(0,0,0,0.12)"

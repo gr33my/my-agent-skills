@@ -1,0 +1,59 @@
+{
+  "accommodation_categories": {
+    "type": "object",
+    "properties": {
+      "id": { "type": "integer" },
+      "name": { "type": "string" },
+      "pos_identifier": { "type": "string", "description": "Crucial identifier for the Point of Sale system." },
+      "max_adults": { "type": "integer" },
+      "features": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "image_data": { "type": "string", "description": "Base64 image string requiring lazy loading." },
+      "slideouts": { "type": "integer" }
+    },
+    "required": ["id", "name", "pos_identifier", "max_adults", "features"]
+  },
+  "sites": {
+    "type": "object",
+    "properties": {
+      "id": { "type": "integer" },
+      "name": { "type": "string" },
+      "category_id": { "type": "integer" },
+      "site_lat": { "type": ["number", "null"] },
+      "site_long": { "type": ["number", "null"] },
+      "site_status": { "type": "string", "enum": ["Available", "Booked", "Maintenance"] }
+    },
+    "required": ["id", "name", "category_id", "site_status"]
+  },
+  "pull_availability_pricing": {
+    "description": "Dynamic polymorphic response depending on 'return' parameter. Usually an array, but mutates to key-value maps if return='object'.",
+    "type": "object",
+    "properties": {
+      "original_amount": { "type": "number" },
+      "calculated_amount": { "type": "number" },
+      "charge_amount": { "type": "number" },
+      "adjustment_fees": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "amount": { "type": "number" }
+          }
+        }
+      },
+      "tax_breakdown": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "amount": { "type": "number" }
+          }
+        }
+      }
+    }
+  }
+}

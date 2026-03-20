@@ -1,0 +1,28 @@
+# WordPress official skill items
+wordpress-agent/
+wordpress-router/
+wp-abilities-api/
+wp-block-development/
+wp-block-themes/
+wp-interactivity-api/
+wp-performance/
+wp-phpstan/
+wp-playground/
+wp-plugin-development/
+wp-project-triage/
+wp-rest-api/
+wp-tailwindcss/
+wp-wpcli-and-ops/
+wpds/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Dependencies
+node_modules/

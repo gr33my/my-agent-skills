@@ -1,0 +1,14 @@
+{
+    "task_id": "example-uuid-1234",
+    "status": "initialized",
+    "current_step": 0,
+    "history": [
+        {
+            "timestamp": "2026-03-20T12:00:00Z",
+            "action": "Protocol Initialized"
+        }
+    ],
+    "metrics": {
+        "files_modified": 0
+    }
+}
